@@ -1,12 +1,14 @@
-from langchain.documents import Document
+from langchain_core.documents import Document
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_core.vectorstores import InMemoryVectorStore
-
 load_dotenv()
 
 from langchain_core.documents import Document
+
+# Notice the last question: similarity_search(..., k=2) may still return two documents. 
+# Nearest result ≠ supported answer. అదే ఈ exerciseలో ముఖ్యమైన test.
 
 docs = [
     Document(
@@ -60,8 +62,10 @@ docs = [
 ]
 
 embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
-store=InMemoryStore(embeddings)
+store=InMemoryVectorStore(embeddings)
 
+store.add_documents(docs)
+# If you combine all six policies into one Document without splitting, you get only one embedding representing all six topics.
 questions = [
     "Can I upload a third project today?",
     "Who reviews my project after I make the requested edits?",
@@ -72,10 +76,11 @@ questions = [
 ]
 
 for question in questions:
-    retrived = store.similarity_search(query,k=1)
-    print(question)
-    print(retived.page_content)
-    print(retrived.metadata["source"])
-    print(retrived.id)
-    print()
+    retrived = store.similarity_search(question,k=1)
+    for doc in retrived:
+        print(question)
+        print(doc.page_content)
+        print(doc.metadata["source"])
+        print(doc.id)
+        print()
 
