@@ -1,0 +1,44 @@
+LCEL composition refers to building a LangChain pipeline by connecting “runnables” using the | pipe operator, 
+where each component’s output automatically becomes the next component’s input.
+
+Detailed Explanation
+LCEL (LangChain Expression Language) is a modern syntax for constructing chains in LangChain. 
+Instead of manually wiring prompts, models, and parsers, LCEL lets you compose them declaratively using the pipe operator |. 
+This creates a clear left‑to‑right data flow.
+
+What “composition” means in LCEL
+Composition is the act of combining multiple runnable components into a single pipeline. Each component is a Runnable (prompt, model, parser, lambda function, retriever, etc.). LCEL chains these components so that:
+
+Output of step A → Input of step B
+
+Steps can be sequential, parallel, or routed
+Execution supports sync, async, batch, and streaming modes
+
+Example from search results:
+A composed LCEL chain may look like:
+
+
+chain = (
+  {"question": RunnablePassthrough()} |
+  {"search_query": query_prompt | llm | StrOutputParser()} |
+  {"docs": lambda x: retrieve_docs(x["search_query"])} |
+  {"summary": summary_prompt | llm | StrOutputParser()} |
+  {"final_answer": answer_prompt | llm | StrOutputParser()} |
+  format_prompt | llm | StrOutputParser()
+)
+
+This shows how LCEL composition builds a multi-step pipeline where each stage transforms or enriches the data.
+
+Why LCEL composition matters
+Search results highlight several benefits:
+
+70% less code compared to legacy chains 
+Automatic streaming support
+Unified Runnable interface (invoke, stream, batch, ainvoke)
+Clear declarative syntax using |
+Easy construction of complex pipelines (sequential, parallel, router) 
+
+Core idea
+LCEL composition = connecting runnable building blocks into a pipeline using the pipe operator so data flows smoothly from one step to the next.
+
+This concept is central to modern LangChain architecture.
