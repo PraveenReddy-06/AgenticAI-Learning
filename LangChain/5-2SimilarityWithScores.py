@@ -9,14 +9,6 @@
 # Your vector store returned the review-time policy, even though none of your documents contains information about fees.
 # Why? Because similarity_search() finds the nearest available vectors, not necessarily relevant evidence.
 
-# Why this feature exists
-#     LangChain provides another method:
-#     store.similarity_search_with_score(question, k=1)
-# It returns both the retrieved document and its similarity score.
-#     Method	                        Return type
-#     similarity_search()	            list[Document]
-#     similarity_search_with_score()	list[tuple[Document, float]]
-
 from langchain_core.documents import Document
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -91,6 +83,14 @@ questions = [
 ]
 
 for question in questions:
+# Why this feature exists
+#     LangChain provides another method:
+#     store.similarity_search_with_score(question, k=1)
+# It returns both the retrieved document and its similarity score.
+#     Method	                        Return type
+#     similarity_search()	            list[Document]
+#     similarity_search_with_score()	list[tuple[Document, float]]
+
     retrived = store.similarity_search_with_score(question,k=1)
     for doc,score in retrived:
         print(question)

@@ -1,0 +1,9 @@
+# 3. Why not always use a large K?
+#     Factor	                    Small K	            Large K
+#     Context size	            Smaller	            Larger
+#     LLM token consumption	    Lower	            Higher
+#     Risk of missing evidence	Higher	            Lower or equal
+#     Irrelevant information	    Potentially less	Potentially more
+#     LLM processing time	        Generally lower	    Generally higher
+#     Answer completeness	        May be incomplete	Potentially better
+
