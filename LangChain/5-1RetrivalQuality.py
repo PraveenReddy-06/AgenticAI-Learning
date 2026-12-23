@@ -84,3 +84,12 @@ for question in questions:
         print(doc.id)
         print()
 
+# Notice that capitalization and punctuation are preserved.
+
+# BM25 may treat the following as different tokens:
+# Token 1	        Token 2	        Same token?
+# Students	        students	    No
+# projects.	        projects	    No
+# team?	            team	        No
+# submit	        submit	        Yes
+# This can negatively affect retrieval quality.
