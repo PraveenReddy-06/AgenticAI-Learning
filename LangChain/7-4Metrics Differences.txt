@@ -1,0 +1,12 @@
+    Metric	    What it measures
+Recall	        Did we retrieve all necessary Documents?
+Precision	    How much retrieved information is relevant?
+Correctness	    Is the generated answer correct and complete?
+Faithfulness	Is the generated answer supported by evidence?
+
+Correctness: LLM ఇచ్చిన answer నిజంగా సరైనదా?
+Faithfulness: LLM ఇచ్చిన answer retrieved Documents ఆధారంగానే ఉందా?
+
+Correctness: Is the generated answer factually correct and complete according to the ground truth?
+Faithfulness: Is the generated answer supported by the retrieved evidence?
+

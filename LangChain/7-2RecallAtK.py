@@ -1,6 +1,10 @@
 from vector_store import store
 from sampleData.EvaluationDataset7 import evaluation_dataset
 
+# \[
+#   Recall = Relevant retrieved / Total relevant in corpus
+#   Precision@K = Relevant retrieved in top K / K 
+# \]
 
 def calculate_recall(expected_ids, retrieved_ids):
 
